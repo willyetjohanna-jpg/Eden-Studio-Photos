@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empreinte · Studio de personnalisation textile</title>
+<meta name="description" content="Empreinte — créez des t-shirts, sweats et tote bags uniques en quelques minutes. Éditeur en ligne intuitif, rendu réaliste, export HD, prêt à porter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e5533a'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='62' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Empreinte">
+<meta property="og:title" content="Empreinte · Laissez votre empreinte">
+<meta property="og:description" content="Le studio en ligne pour personnaliser t-shirts, sweats et tote bags. Créez, prévisualisez, portez.">
+<meta property="og:locale" content="fr_FR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Bebas+Neue&family=Anton&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* Palette Empreinte — cream · charbon chaud · corail · violet */
+  --bg: oklch(0.985 0.008 85);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.968 0.012 80);
+  --surface-3: oklch(0.945 0.016 78);
+  --ink: oklch(0.24 0.02 55);
+  --ink-2: oklch(0.42 0.02 55);
+  --ink-3: oklch(0.56 0.018 60);
+  --border: oklch(0.9 0.014 75);
+  --border-soft: oklch(0.935 0.01 78);
+
+  --accent: oklch(0.66 0.185 34);
+  --accent-strong: oklch(0.58 0.2 33);
+  --accent-soft: oklch(0.955 0.035 45);
+  --accent-ink: oklch(0.5 0.19 33);
+  --violet: oklch(0.56 0.19 295);
+  --violet-soft: oklch(0.955 0.03 295);
+
+  --dark: oklch(0.24 0.02 55);
+  --dark-2: oklch(0.3 0.022 55);
+  --on-dark: oklch(0.97 0.01 85);
+  --on-dark-2: oklch(0.78 0.015 80);
+
+  --radius: 16px;
+  --radius-sm: 11px;
+  --radius-lg: 26px;
+  --shadow-sm: 0 1px 2px oklch(0.4 0.03 55 / .05), 0 2px 6px oklch(0.4 0.03 55 / .05);
+  --shadow: 0 4px 10px oklch(0.4 0.03 55 / .06), 0 14px 34px oklch(0.4 0.03 55 / .09);
+  --shadow-lg: 0 10px 24px oklch(0.4 0.03 55 / .09), 0 30px 70px oklch(0.4 0.03 55 / .14);
+  --maxw: 1160px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Playfair Display', Georgia, serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-ink);
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.serif{font-family:var(--display);font-weight:700;letter-spacing:-.015em}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;
+  transition:transform .18s ease, box-shadow .25s ease, background .2s ease, color .2s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px oklch(0.66 0.185 34/.32)}
+.btn-primary:hover{background:var(--accent-strong);box-shadow:0 10px 26px oklch(0.66 0.185 34/.4);transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--ink-3);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-dark{background:var(--ink);color:var(--on-dark)}
+.btn-dark:hover{background:var(--dark-2);transform:translateY(-2px)}
+.btn-lg{padding:16px 30px;font-size:16px}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:oklch(0.985 0.008 85/.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s, box-shadow .3s;
+}
+.nav.scrolled{border-color:var(--border-soft);box-shadow:var(--shadow-sm)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(140deg,var(--accent),var(--accent-strong));
+  color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;
+  box-shadow:0 4px 12px oklch(0.66 0.185 34/.35);
+}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-2);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.nav-toggle{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:78px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,6vw,72px);margin:20px 0 22px}
+.hero h1 em{font-family:var(--display);font-style:italic;font-weight:700;color:var(--accent)}
+.hero-sub{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:520px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.hero-meta span{font-size:13px;color:var(--ink-3)}
+.hero-visual{position:relative;display:grid;place-items:center}
+.hero-canvas-card{
+  position:relative;background:linear-gradient(160deg,var(--surface),var(--surface-2));
+  border:1px solid var(--border-soft);border-radius:var(--radius-lg);
+  padding:20px;box-shadow:var(--shadow-lg);width:100%;max-width:420px;
+}
+.hero-canvas-card canvas{width:100%;height:auto;display:block}
+.hero-chip{
+  position:absolute;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;
+}
+.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero-chip.c1{top:26px;left:-18px;animation:float 5s ease-in-out infinite}
+.hero-chip.c2{bottom:52px;right:-22px;animation:float 6s ease-in-out infinite .6s}
+.hero-chip.c3{bottom:-14px;left:34px;animation:float 5.4s ease-in-out infinite 1.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:-1}
+.blob.b1{width:380px;height:380px;background:var(--accent-soft);top:-80px;right:-60px}
+.blob.b2{width:300px;height:300px;background:var(--violet-soft);bottom:-40px;left:-80px}
+
+/* ---------- Marquee ---------- */
+.trust{padding:26px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);background:var(--surface)}
+.trust-label{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:56px;padding-right:56px;animation:scroll 26s linear infinite;white-space:nowrap}
+.marquee-track span{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink-3);opacity:.75}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:88px 0}
+.section-head{max-width:640px;margin-bottom:52px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(30px,4vw,44px);margin:16px 0 14px}
+.section-head p{font-size:17px;color:var(--ink-2)}
+
+/* Features */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+  background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);
+  padding:28px;transition:transform .25s, box-shadow .25s, border-color .25s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--border)}
+.feature-ic{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--accent-soft);color:var(--accent-ink);
+}
+.feature-ic svg{width:23px;height:23px}
+.feature h3{font-size:18px;margin-bottom:9px}
+.feature p{font-size:14.5px;color:var(--ink-2)}
+
+/* Steps */
+.steps{background:var(--surface)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
+.step{position:relative;padding-top:14px}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-family:var(--display);font-weight:800;font-size:52px;color:var(--accent);opacity:.28;
+  display:block;line-height:1;margin-bottom:12px;
+}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{color:var(--ink-2);font-size:15px}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{
+  border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/5;
+  border:1px solid var(--border-soft);box-shadow:var(--shadow-sm);
+  transition:transform .3s, box-shadow .3s;
+}
+.tile:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow)}
+.tile canvas{width:100%;height:100%;display:block}
+.tile-tag{position:absolute;left:12px;bottom:12px;background:oklch(0.24 0.02 55/.82);color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* Pricing */
+.pricing{background:var(--surface)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:32px 28px;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s;
+}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plan.featured{background:var(--ink);color:var(--on-dark);border-color:var(--ink);position:relative;box-shadow:var(--shadow-lg)}
+.plan.featured h3,.plan.featured .price{color:var(--on-dark)}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 15px;border-radius:999px}
+.plan h3{font-size:19px;margin-bottom:6px}
+.plan .desc{font-size:14px;color:var(--ink-3);margin-bottom:20px}
+.plan.featured .desc{color:var(--on-dark-2)}
+.price{font-size:42px;font-weight:800;letter-spacing:-.03em;font-family:var(--display)}
+.price small{font-size:15px;font-weight:500;color:var(--ink-3);font-family:var(--font)}
+.plan.featured .price small{color:var(--on-dark-2)}
+.plan ul{list-style:none;margin:22px 0 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.plan.featured li{color:var(--on-dark-2)}
+.plan li svg{width:18px;height:18px;color:var(--accent);flex-shrink:0;margin-top:2px}
+
+/* Testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.testi .stars{color:var(--accent);font-size:15px;margin-bottom:12px;letter-spacing:2px}
+.testi p{font-size:15px;color:var(--ink);margin-bottom:18px}
+.testi .who{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.who b{display:block;font-size:14px}
+.who span{font-size:12.5px;color:var(--ink-3)}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-sm);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:600;font-size:16px;text-align:left}
+.faq-q svg{width:20px;height:20px;color:var(--accent);transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:15px}
+.faq-a div{padding:0 22px 20px}
+
+/* CTA band */
+.cta-band{background:linear-gradient(150deg,var(--ink),var(--dark-2));color:var(--on-dark);border-radius:var(--radius-lg);padding:60px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-band h2{color:var(--on-dark);font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.cta-band p{color:var(--on-dark-2);font-size:17px;max-width:480px;margin:0 auto 28px}
+.cta-band::after{content:"";position:absolute;width:340px;height:340px;background:var(--accent);opacity:.14;filter:blur(70px);border-radius:50%;top:-120px;right:-60px}
+
+/* Footer */
+footer{background:var(--surface);border-top:1px solid var(--border-soft);padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.foot-brand p{color:var(--ink-3);font-size:14px;margin-top:14px;max-width:280px}
+.foot-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:14px}
+.foot-col a{display:block;font-size:14.5px;color:var(--ink-2);padding:5px 0;transition:color .2s}
+.foot-col a:hover{color:var(--accent-ink)}
+.foot-bottom{border-top:1px solid var(--border-soft);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink-3)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ EDITOR ============ */
+#editor{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);flex-direction:column}
+#editor.active{display:flex}
+.ed-top{
+  height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;background:var(--surface);border-bottom:1px solid var(--border);z-index:5;
+}
+.ed-top-l,.ed-top-r{display:flex;align-items:center;gap:12px}
+.ed-back{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink-2);padding:8px 12px;border-radius:10px;transition:background .2s}
+.ed-back:hover{background:var(--surface-2);color:var(--ink)}
+.ed-back svg{width:17px;height:17px}
+.ed-title{display:flex;align-items:center;gap:10px;font-weight:700}
+.ed-title .brand-mark{width:28px;height:28px;font-size:16px;border-radius:8px}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--ink-2);transition:background .2s,color .2s;border:1px solid transparent}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.icon-btn svg{width:19px;height:19px}
+
+.ed-body{flex:1;display:grid;grid-template-columns:76px 300px 1fr 320px;min-height:0}
+
+/* rail */
+.ed-rail{background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
+.rail-btn{width:56px;height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink-3);font-size:10.5px;font-weight:600;transition:all .18s}
+.rail-btn svg{width:21px;height:21px}
+.rail-btn:hover{background:var(--surface-2);color:var(--ink)}
+.rail-btn.active{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* left panel */
+.ed-panel{background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:22px 20px}
+.panel-page{display:none}
+.panel-page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-h{font-size:15px;font-weight:700;margin-bottom:4px}
+.panel-sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+.field-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:20px 0 10px}
+.field-label:first-child{margin-top:0}
+
+.prod-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.prod-card{border:1.5px solid var(--border);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink-2);transition:all .18s}
+.prod-card svg{width:30px;height:30px;color:var(--ink-3)}
+.prod-card:hover{border-color:var(--ink-3)}
+.prod-card.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.prod-card.active svg{color:var(--accent)}
+
+.side-toggle{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:11px}
+.side-toggle button{flex:1;padding:9px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-3);transition:all .18s}
+.side-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+
+.swatch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.swatch{aspect-ratio:1;border-radius:10px;border:2px solid var(--border);cursor:pointer;transition:transform .15s;position:relative}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.swatch.active::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--check,#fff)}
+.color-name{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center}
+
+.text-input{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;font-size:14px;font-family:inherit;color:var(--ink);background:var(--surface);transition:border-color .18s;margin-bottom:12px}
+.text-input:focus{outline:none;border-color:var(--accent)}
+.btn-full{width:100%;justify-content:center}
+
+.font-list{display:flex;flex-direction:column;gap:8px}
+.font-opt{border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;text-align:left;font-size:19px;color:var(--ink);transition:all .18s;line-height:1.1}
+.font-opt:hover{border-color:var(--ink-3);background:var(--surface-2)}
+.font-opt small{display:block;font-family:var(--font);font-size:11px;color:var(--ink-3);margin-top:3px;letter-spacing:.02em}
+
+.shape-grid,.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.shape-grid{grid-template-columns:repeat(3,1fr)}
+.shape-btn,.sticker-btn{aspect-ratio:1;border:1.5px solid var(--border);border-radius:12px;display:grid;place-items:center;transition:all .18s}
+.shape-btn:hover,.sticker-btn:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.shape-btn svg{width:34px;height:34px;color:var(--ink)}
+.sticker-btn{font-size:26px}
+
+.upload-zone{border:2px dashed var(--border);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:all .2s;color:var(--ink-3)}
+.upload-zone:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.upload-zone svg{width:30px;height:30px;margin:0 auto 10px}
+.upload-zone b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.upload-zone span{font-size:12px}
+
+/* stage */
+.ed-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:30px;background:
+  radial-gradient(circle at 50% 30%, oklch(0.99 0.006 85), oklch(0.955 0.014 78));
+  overflow:hidden}
+.stage-canvas-wrap{position:relative;max-height:100%;max-width:100%;filter:drop-shadow(0 24px 40px oklch(0.4 0.03 55/.16))}
+#stageCanvas{max-height:calc(100vh - 200px);width:auto;touch-action:none;cursor:default}
+.stage-empty{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);text-align:center;pointer-events:none;
+  color:var(--ink-3);width:210px;
+}
+.stage-empty svg{width:36px;height:36px;margin:0 auto 12px;opacity:.55}
+.stage-empty b{display:block;color:var(--ink-2);font-size:14px;margin-bottom:4px}
+.stage-empty span{font-size:12.5px}
+.stage-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink-3);background:var(--surface);border:1px solid var(--border-soft);padding:6px 13px;border-radius:999px;box-shadow:var(--shadow-sm)}
+
+/* right panel */
+.ed-side{background:var(--surface);border-left:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.side-sec{padding:18px 20px;border-bottom:1px solid var(--border-soft)}
+.side-sec-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+
+.sel-empty{font-size:13px;color:var(--ink-3);text-align:center;padding:10px 0}
+.prop-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.prop-row label{font-size:12.5px;color:var(--ink-2);width:64px;flex-shrink:0}
+.prop-row input[type=range]{flex:1;accent-color:var(--accent)}
+.mini-swatches{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.mini-sw{width:26px;height:26px;border-radius:7px;border:2px solid var(--border);cursor:pointer;transition:transform .15s}
+.mini-sw:hover{transform:scale(1.12)}
+.mini-sw.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-2);transition:all .18s}
+.act-btn:hover{border-color:var(--ink-3);background:var(--surface-2);color:var(--ink)}
+.act-btn.danger:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.act-btn svg{width:15px;height:15px}
+
+.layers{display:flex;flex-direction:column;gap:6px}
+.layer{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;border:1px solid transparent;transition:all .15s;cursor:pointer}
+.layer:hover{background:var(--surface-2)}
+.layer.active{background:var(--accent-soft);border-color:oklch(0.66 0.185 34/.3)}
+.layer-ic{width:26px;height:26px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:14px;flex-shrink:0;color:var(--ink-2)}
+.layer.active .layer-ic{background:var(--surface)}
+.layer-name{flex:1;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layer-del{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--ink-3);opacity:0;transition:all .15s}
+.layer:hover .layer-del{opacity:1}
+.layer-del:hover{background:var(--surface);color:var(--accent-ink)}
+.layer-del svg{width:14px;height:14px}
+.layers-empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:12px 0}
+
+.summary{margin-top:auto;padding:20px;background:var(--surface-2)}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:9px;color:var(--ink-2)}
+.sum-row b{color:var(--ink);font-weight:600}
+.sum-price{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 16px;padding-top:14px;border-top:1px solid var(--border)}
+.sum-price span{font-size:13px;color:var(--ink-3)}
+.sum-price b{font-size:26px;font-weight:800;font-family:var(--display);letter-spacing:-.02em}
+.sum-actions{display:flex;flex-direction:column;gap:9px}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-dark);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .3s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:oklch(0.24 0.02 55/.5);backdrop-filter:blur(4px);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:34px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);text-align:center;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.modal-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin:0 auto 18px}
+.modal-ic svg{width:28px;height:28px}
+.modal h3{font-size:22px;margin-bottom:10px}
+.modal p{color:var(--ink-2);font-size:14.5px;margin-bottom:22px}
+.modal .btn{width:100%;justify-content:center;margin-bottom:9px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1;max-width:360px;margin:0 auto}
+  .feature-grid,.steps-grid,.price-grid,.testi-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .ed-body{grid-template-columns:1fr}
+  .ed-rail{flex-direction:row;order:3;border-right:none;border-top:1px solid var(--border);overflow-x:auto;padding:8px}
+  .ed-panel{order:2;max-height:38vh;border-right:none;border-bottom:1px solid var(--border)}
+  .ed-stage{order:1;min-height:44vh}
+  .ed-side{order:4;display:none}
+  .ed-side.mobile-show{display:flex;position:fixed;inset:60px 0 0;z-index:20}
+}
+@media (max-width:560px){
+  section{padding:60px 0}
+  .cta-band{padding:44px 24px}
+  .feature-grid{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SITE ================= -->
+<div id="site">
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand"><span class="brand-mark">E</span>Empreinte</a>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Comment ça marche</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#pricing">Tarifs</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-primary" data-open-editor>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        Lancer l'éditeur
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Studio de personnalisation textile</span>
+      <h1 class="reveal">Laissez votre <em>empreinte</em>.</h1>
+      <p class="hero-sub reveal">Créez des t-shirts, sweats et tote bags uniques en quelques minutes. Un éditeur en ligne intuitif, un rendu réaliste, prêt à porter — sans logiciel ni compétences en design.</p>
+      <div class="hero-actions reveal">
+        <button class="btn btn-primary btn-lg" data-open-editor>Créer mon design — gratuit</button>
+        <a href="#how" class="btn btn-ghost btn-lg">Voir comment ça marche</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div><b>3</b><span>supports textiles</span></div>
+        <div><b>10 000+</b><span>designs créés</span></div>
+        <div><b>4,9/5</b><span>satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-canvas-card">
+        <canvas id="heroCanvas" width="420" height="480"></canvas>
+      </div>
+      <div class="hero-chip c1"><span class="dot"></span>Glisser-déposer</div>
+      <div class="hero-chip c2"><span class="dot"></span>Aperçu réaliste</div>
+      <div class="hero-chip c3"><span class="dot"></span>Export HD</div>
+    </div>
+  </div>
+</header>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <p class="trust-label">Ils créent avec Empreinte</p>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Atelier Nord</span><span>Studio Kori</span><span>Maison Faya</span><span>Les Créatifs</span><span>Brand&Co</span><span>Douala Prints</span>
+        <span>Atelier Nord</span><span>Studio Kori</span><span>Maison Faya</span><span>Les Créatifs</span><span>Brand&Co</span><span>Douala Prints</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fonctionnalités</span>
+      <h2>Tout pour créer, rien pour se compliquer</h2>
+      <p>Un outil pensé pour les créateurs, les marques et tous ceux qui veulent porter leurs idées.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v16h16"/><path d="m5 19 6-6 4 4 6-6"/></svg></div>
+        <h3>Éditeur glisser-déposer</h3>
+        <p>Positionnez, redimensionnez et pivotez chaque élément à la souris. Aucune installation, tout se passe dans le navigateur.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+        <h3>Catalogue textile</h3>
+        <p>T-shirts, sweats et tote bags disponibles dans une large palette de coloris. Impression recto et verso.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div>
+        <h3>Texte & typographies</h3>
+        <p>Six familles de caractères, du moderne au script, avec couleurs et tailles au pixel près pour un message qui claque.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
+        <h3>Vos images & logos</h3>
+        <p>Importez vos visuels PNG, JPG ou SVG. Idéal pour vos logos de marque, illustrations ou photos.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
+        <h3>Stickers & formes</h3>
+        <p>Une bibliothèque de stickers et de formes vectorielles pour habiller vos créations en un clic.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <h3>Aperçu réaliste & export HD</h3>
+        <p>Visualisez votre pièce comme dans la vraie vie, puis exportez un mockup ou le visuel seul en haute définition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="steps">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>De l'idée à la pièce portée en 3 étapes</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <h3>Choisissez votre support</h3>
+        <p>Sélectionnez un t-shirt, un sweat ou un tote bag, puis la couleur de votre tissu parmi une dizaine de teintes.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Exprimez votre créativité</h3>
+        <p>Ajoutez texte, images, stickers et formes. Déplacez, tournez, colorez — jusqu'à ce que le rendu soit parfait.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Commandez ou téléchargez</h3>
+        <p>Exportez votre visuel en HD ou passez commande de votre pièce imprimée, livrée chez vous.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="reveal">
+      <button class="btn btn-primary btn-lg" data-open-editor>Commencer maintenant</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>Quelques créations pour l'inspiration</h2>
+      <p>Réalisées entièrement avec l'éditeur Empreinte, en quelques minutes.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Un plan pour chaque créateur</h2>
+      <p>Commencez gratuitement. Passez à la vitesse supérieure quand vous êtes prêt.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan reveal">
+        <h3>Découverte</h3>
+        <p class="desc">Pour tester et créer sans limite de temps.</p>
+        <div class="price">0€ <small>/ toujours</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Éditeur complet</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3 projets sauvegardés</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Export avec filigrane</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Stickers de base</li>
+        </ul>
+        <button class="btn btn-ghost btn-full" data-open-editor>Créer gratuitement</button>
+      </div>
+      <div class="plan featured reveal">
+        <div class="plan-badge">Le plus populaire</div>
+        <h3>Créateur</h3>
+        <p class="desc">Pour publier et vendre vos créations.</p>
+        <div class="price">12€ <small>/ mois</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tout Découverte, plus…</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Export HD sans filigrane</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Projets illimités</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Stickers & polices premium</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Remise -15% sur l'impression</li>
+        </ul>
+        <button class="btn btn-primary btn-full" data-open-editor>Essayer 14 jours</button>
+      </div>
+      <div class="plan reveal">
+        <h3>Studio</h3>
+        <p class="desc">Pour les marques et les équipes.</p>
+        <div class="price">39€ <small>/ mois</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tout Créateur, plus…</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Espace multi-utilisateurs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Marque blanche</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Commandes en gros</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Accès API & support prioritaire</li>
+        </ul>
+        <button class="btn btn-ghost btn-full" data-order>Contacter l'équipe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Des créateurs conquis</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>« J'ai lancé ma marque de tote bags en un week-end. L'éditeur est tellement simple que je n'ai eu besoin d'aucun designer. »</p>
+        <div class="who"><div class="avatar">AK</div><div><b>Aïcha K.</b><span>Fondatrice, Studio Kori</span></div></div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>« Le rendu à l'écran est identique à ce qu'on reçoit imprimé. Mes clients valident leurs designs sans mauvaise surprise. »</p>
+        <div class="who"><div class="avatar">TM</div><div><b>Thomas M.</b><span>Sérigraphe indépendant</span></div></div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>« On a créé les t-shirts de tout notre événement en une après-midi. Le recto-verso et l'export HD nous ont fait gagner un temps fou. »</p>
+        <div class="who"><div class="avatar">LF</div><div><b>Léa F.</b><span>Responsable, Les Créatifs</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Les questions fréquentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Faut-il installer un logiciel ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div>Non. Empreinte fonctionne entièrement dans votre navigateur, sur ordinateur comme sur tablette. Aucune installation, aucun compte requis pour commencer.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Puis-je utiliser mes propres images ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div>Oui, importez vos fichiers PNG, JPG ou SVG directement dans l'éditeur. Vos logos et illustrations restent nets grâce à l'export haute définition.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Quels textiles sont disponibles ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div>Trois supports pour commencer : t-shirt, sweat et tote bag, chacun dans une dizaine de coloris, avec impression recto et verso. D'autres arrivent régulièrement.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Comment se passe la commande ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div>Une fois votre design terminé, vous pouvez télécharger le visuel ou passer commande de la pièce imprimée. La production et la livraison sont gérées par nos partenaires d'impression à la demande.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Prêt à créer votre première pièce ?</h2>
+      <p>Ouvrez l'éditeur et donnez vie à votre idée dès maintenant. C'est gratuit.</p>
+      <button class="btn btn-primary btn-lg" data-open-editor>Lancer l'éditeur</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand"><span class="brand-mark">E</span>Empreinte</a>
+        <p>Le studio en ligne qui transforme vos idées en pièces textiles uniques. Créez, prévisualisez, portez.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#" data-open-editor>Éditeur</a>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <a href="#how">Comment ça marche</a>
+        <a href="#">Guide d'impression</a>
+        <a href="#">Blog créateurs</a>
+      </div>
+      <div class="foot-col">
+        <h4>Entreprise</h4>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Empreinte. Tous droits réservés.</span>
+      <span>Fait avec passion pour les créateurs.</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /site -->
+
+<!-- ================= EDITOR ================= -->
+<div id="editor">
+  <div class="ed-top">
+    <div class="ed-top-l">
+      <button class="ed-back" data-close-editor>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Retour au site
+      </button>
+      <div class="ed-title"><span class="brand-mark">E</span>Éditeur</div>
+    </div>
+    <div class="ed-top-r">
+      <button class="icon-btn" id="undoBtn" title="Annuler (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v0a5 5 0 0 1-5 5H9"/></svg></button>
+      <button class="icon-btn" id="redoBtn" title="Rétablir (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0-5 5v0a5 5 0 0 0 5 5h6"/></svg></button>
+      <button class="btn btn-primary" id="topDownload" style="padding:9px 18px;font-size:14px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger
+      </button>
+    </div>
+  </div>
+
+  <div class="ed-body">
+    <!-- RAIL -->
+    <div class="ed-rail" id="rail">
+      <button class="rail-btn active" data-tab="produit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5 16 10 4 20"/><path d="M8.5 8.5 4 4l4 0 2 3h4l2-3 4 0-4.5 4.5"/></svg>Produit</button>
+      <button class="rail-btn" data-tab="texte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>Texte</button>
+      <button class="rail-btn" data-tab="formes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><path d="M14 12h7v7h-7z"/></svg>Formes</button>
+      <button class="rail-btn" data-tab="images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Images</button>
+      <button class="rail-btn" data-tab="stickers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Stickers</button>
+    </div>
+
+    <!-- LEFT PANEL -->
+    <div class="ed-panel">
+      <!-- PRODUIT -->
+      <div class="panel-page active" data-page="produit">
+        <div class="panel-h">Support</div>
+        <div class="panel-sub">Choisissez votre textile et sa couleur.</div>
+        <div class="field-label">Type de produit</div>
+        <div class="prod-grid" id="prodGrid"></div>
+        <div class="field-label">Côté imprimé</div>
+        <div class="side-toggle" id="sideToggle">
+          <button data-side="front" class="active">Devant</button>
+          <button data-side="back">Dos</button>
+        </div>
+        <div class="field-label">Couleur du tissu</div>
+        <div class="swatch-grid" id="swatchGrid"></div>
+        <div class="color-name" id="colorName">Blanc</div>
+      </div>
+
+      <!-- TEXTE -->
+      <div class="panel-page" data-page="texte">
+        <div class="panel-h">Ajouter du texte</div>
+        <div class="panel-sub">Saisissez votre message, choisissez un style.</div>
+        <input class="text-input" id="textInput" placeholder="Votre texte…" value="VOTRE TEXTE">
+        <button class="btn btn-primary btn-full" id="addTextBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter le texte
+        </button>
+        <div class="field-label">Ou ajoutez directement un style</div>
+        <div class="font-list" id="fontList"></div>
+      </div>
+
+      <!-- FORMES -->
+      <div class="panel-page" data-page="formes">
+        <div class="panel-h">Formes</div>
+        <div class="panel-sub">Cliquez pour ajouter une forme colorée.</div>
+        <div class="shape-grid" id="shapeGrid"></div>
+      </div>
+
+      <!-- IMAGES -->
+      <div class="panel-page" data-page="images">
+        <div class="panel-h">Vos images</div>
+        <div class="panel-sub">Importez un logo, une photo ou une illustration.</div>
+        <label class="upload-zone" for="imgInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <b>Importer une image</b>
+          <span>PNG, JPG ou SVG — jusqu'à 10 Mo</span>
+        </label>
+        <input type="file" id="imgInput" accept="image/*" hidden>
+      </div>
+
+      <!-- STICKERS -->
+      <div class="panel-page" data-page="stickers">
+        <div class="panel-h">Stickers</div>
+        <div class="panel-sub">Un clic pour habiller votre création.</div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </div>
+
+    <!-- STAGE -->
+    <div class="ed-stage">
+      <div class="stage-canvas-wrap">
+        <canvas id="stageCanvas"></canvas>
+      </div>
+      <div class="stage-empty" id="stageEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m5 10 7-7 7 7"/></svg>
+        <b>Votre toile est vierge</b>
+        <span>Ajoutez du texte, une image, un sticker ou une forme depuis le menu de gauche.</span>
+      </div>
+      <div class="stage-hint">Astuce : glissez pour déplacer · poignées pour tourner & redimensionner</div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="ed-side" id="sidePanel">
+      <div class="side-sec">
+        <div class="side-sec-h">Élément sélectionné</div>
+        <div id="selPanel"><div class="sel-empty">Aucun élément sélectionné.<br>Cliquez sur un élément de la toile.</div></div>
+      </div>
+      <div class="side-sec">
+        <div class="side-sec-h">Calques <span id="layerCount" style="color:var(--ink-3);font-weight:500"></span></div>
+        <div class="layers" id="layersList"></div>
+      </div>
+      <div class="summary">
+        <div class="sum-row"><span>Produit</span><b id="sumProduct">T-shirt</b></div>
+        <div class="sum-row"><span>Couleur</span><b id="sumColor">Blanc</b></div>
+        <div class="sum-row"><span>Impression</span><b id="sumSides">Recto</b></div>
+        <div class="sum-price"><span>À partir de</span><b id="sumPrice">19,90 €</b></div>
+        <div class="sum-actions">
+          <button class="btn btn-primary btn-full" id="orderBtn">Commander cette pièce</button>
+          <button class="btn btn-ghost btn-full" id="downloadMockup">Télécharger le mockup</button>
+          <button class="btn btn-ghost btn-full" id="downloadArt" style="font-size:14px;padding:11px">Visuel seul (PNG)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <h3 id="modalTitle">Commande enregistrée</h3>
+    <p id="modalText"></p>
+    <button class="btn btn-primary" id="modalMockup">Télécharger mon mockup</button>
+    <button class="btn btn-ghost" id="modalClose">Fermer</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   EMPREINTE — landing + éditeur canvas de personnalisation
+   ============================================================ */
+
+/* ---------- petits utilitaires site ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+
+/* ============================================================
+   MOTEUR DE RENDU (partagé landing + éditeur)
+   ============================================================ */
+const LW = 560, LH = 640;               // toile logique
+const BASE_FONT = 64;                    // taille de base du texte
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+const PRODUCTS = {
+  tshirt: {
+    name: 'T-shirt', price: 19.90,
+    print: { x: 178, y: 200, w: 204, h: 250 },
+    path: 'M240 150 C250 178 310 178 320 150 C340 138 372 128 398 141 L500 190 C508 196 508 208 500 214 L452 252 C446 256 438 254 432 248 L410 222 L410 512 C410 522 402 528 392 528 L168 528 C158 528 150 522 150 512 L150 222 L128 248 C122 254 114 256 108 252 L60 214 C52 208 52 196 60 190 L162 141 C188 128 220 138 240 150 Z',
+    detail(ctx, dark) { // encolure
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.13)';
+      ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(236, 150); ctx.bezierCurveTo(252, 182, 308, 182, 324, 150); ctx.stroke();
+    }
+  },
+  hoodie: {
+    name: 'Sweat', price: 34.90,
+    print: { x: 182, y: 250, w: 196, h: 210 },
+    path: 'M212 156 C210 120 230 100 280 100 C330 100 350 120 348 156 C372 150 392 152 404 162 L500 208 C508 214 508 226 500 232 L452 270 C446 274 438 272 432 266 L412 240 L412 540 C412 550 404 556 394 556 L166 556 C156 556 148 550 148 540 L148 240 L128 266 C122 272 114 274 108 270 L60 232 C52 226 52 214 60 208 L156 162 C168 152 188 150 212 156 Z',
+    detail(ctx, dark) {
+      const s1 = dark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.14)';
+      // capuche
+      ctx.strokeStyle = s1; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(212, 156); ctx.bezierCurveTo(232, 200, 328, 200, 348, 156); ctx.stroke();
+      // poche
+      ctx.beginPath();
+      ctx.moveTo(196, 452); ctx.lineTo(364, 452); ctx.lineTo(352, 528); ctx.lineTo(208, 528); ctx.closePath(); ctx.stroke();
+      // cordons
+      ctx.lineWidth = 4; ctx.beginPath();
+      ctx.moveTo(255, 170); ctx.lineTo(252, 250); ctx.moveTo(305, 170); ctx.lineTo(308, 250); ctx.stroke();
+    }
+  },
+  tote: {
+    name: 'Tote bag', price: 14.90,
+    print: { x: 176, y: 236, w: 208, h: 236 },
+    path: 'M156 214 L404 214 L392 566 C391 574 385 578 377 578 L183 578 C175 578 169 574 168 566 Z',
+    detail(ctx, dark) {
+      const s1 = dark ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.2)';
+      ctx.strokeStyle = s1; ctx.lineWidth = 9; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(206, 214); ctx.bezierCurveTo(206, 150, 256, 150, 256, 214); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(304, 214); ctx.bezierCurveTo(304, 150, 354, 150, 354, 214); ctx.stroke();
+      ctx.lineWidth = 1;
+    }
+  }
+};
+
+const SWATCHES = [
+  { hex: '#ffffff', name: 'Blanc' }, { hex: '#14171b', name: 'Noir' },
+  { hex: '#b9bec4', name: 'Gris chiné' }, { hex: '#26374d', name: 'Marine' },
+  { hex: '#b23b34', name: 'Rouge brique' }, { hex: '#2f5d47', name: 'Vert forêt' },
+  { hex: '#d7a13a', name: 'Moutarde' }, { hex: '#d99bb0', name: 'Rose poudré' },
+  { hex: '#2f5fd0', name: 'Bleu roi' }, { hex: '#d9c8a6', name: 'Sable' }
+];
+
+const FONTS = [
+  { label: 'Moderne', css: 'Inter', weight: '800', preview: 'Aa' },
+  { label: 'Élégant', css: "'Playfair Display'", weight: '700', preview: 'Aa' },
+  { label: 'Impact', css: 'Anton', weight: '400', preview: 'Aa' },
+  { label: 'Condensé', css: "'Bebas Neue'", weight: '400', preview: 'Aa' },
+  { label: 'Doux', css: 'Poppins', weight: '600', preview: 'Aa' },
+  { label: 'Script', css: 'Pacifico', weight: '400', preview: 'Aa' }
+];
+
+const TEXT_COLORS = ['#14171b', '#ffffff', '#e5533a', '#2f5fd0', '#d7a13a', '#2f5d47', '#b23b34', '#7b52c9', '#d99bb0', '#26374d'];
+const STICKERS = ['⭐', '❤️', '🔥', '✨', '🌈', '🌟', '😎', '🎧', '🎸', '🌸', '🐺', '☀️', '🌊', '⚡', '💀', '🍀', '👑', '🕊️', '🎯', '🏆', '🌵', '🍕', '🎨', '🚀'];
+const SHAPES = ['circle', 'ring', 'heart', 'star', 'triangle', 'blob'];
+
+/* luminance pour choisir ombrage clair/foncé */
+function isDark(hex) {
+  const c = hex.replace('#', '');
+  const r = parseInt(c.substr(0, 2), 16), g = parseInt(c.substr(2, 2), 16), b = parseInt(c.substr(4, 2), 16);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
+}
+
+/* contexte de mesure pour le texte */
+const measCanvas = document.createElement('canvas');
+const measCtx = measCanvas.getContext('2d');
+function fontString(el, size) {
+  const f = FONTS[el.fontIndex] || FONTS[0];
+  return `${el.isEmoji ? '400' : f.weight} ${size}px ${el.isEmoji ? 'system-ui' : f.css}`;
+}
+function measureText(el) {
+  measCtx.font = fontString(el, BASE_FONT);
+  const m = measCtx.measureText(el.text || ' ');
+  const asc = m.actualBoundingBoxAscent || BASE_FONT * 0.72;
+  const desc = m.actualBoundingBoxDescent || BASE_FONT * 0.28;
+  el.baseW = Math.max(m.width, 20);
+  el.baseH = Math.max(asc + desc, 20);
+  el.baseOffY = (asc - desc) / 2; // pour centrer verticalement
+}
+
+/* dessin d'un vêtement */
+function drawGarment(ctx, product, path, color) {
+  const dark = isDark(color);
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.fill(path);
+  // ombrage & lumière (clippés)
+  ctx.clip(path);
+  let g = ctx.createRadialGradient(280, 220, 30, 280, 300, 340);
+  g.addColorStop(0, 'rgba(255,255,255,0.16)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+  g = ctx.createRadialGradient(280, 360, 120, 280, 380, 380);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.12)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+  ctx.restore();
+  // contour léger + détails
+  ctx.save();
+  ctx.strokeStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.1)';
+  ctx.lineWidth = 2; ctx.stroke(path);
+  if (product.detail) product.detail(ctx, dark);
+  ctx.restore();
+}
+
+/* dessin d'un élément */
+function drawElement(ctx, el) {
+  ctx.save();
+  ctx.translate(el.cx, el.cy);
+  ctx.rotate(el.rotation);
+  ctx.scale(el.scale, el.scale);
+  if (el.type === 'text') {
+    ctx.font = fontString(el, BASE_FONT);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = el.isEmoji ? '#000' : el.color;
+    ctx.fillText(el.text, 0, -(el.baseOffY || 0) * 0 + 0);
+  } else if (el.type === 'image' && el.img && el.img.complete) {
+    ctx.drawImage(el.img, -el.baseW / 2, -el.baseH / 2, el.baseW, el.baseH);
+  } else if (el.type === 'shape') {
+    drawShape(ctx, el.shape, el.color);
+  }
+  ctx.restore();
+}
+
+function drawShape(ctx, shape, color) {
+  ctx.fillStyle = color; ctx.strokeStyle = color;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath();
+  if (shape === 'circle') { ctx.arc(0, 0, 90, 0, Math.PI * 2); ctx.fill(); }
+  else if (shape === 'ring') { ctx.lineWidth = 26; ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.stroke(); }
+  else if (shape === 'triangle') {
+    ctx.moveTo(0, -92); ctx.lineTo(90, 78); ctx.lineTo(-90, 78); ctx.closePath(); ctx.fill();
+  } else if (shape === 'heart') {
+    ctx.moveTo(0, -30);
+    ctx.bezierCurveTo(-42, -82, -98, -38, -50, 6);
+    ctx.bezierCurveTo(-28, 32, -8, 46, 0, 72);
+    ctx.bezierCurveTo(8, 46, 28, 32, 50, 6);
+    ctx.bezierCurveTo(98, -38, 42, -82, 0, -30);
+    ctx.fill();
+  } else if (shape === 'star') {
+    const spikes = 5, outer = 92, inner = 40; let rot = -Math.PI / 2; const step = Math.PI / spikes;
+    ctx.moveTo(Math.cos(rot) * outer, Math.sin(rot) * outer);
+    for (let i = 0; i < spikes; i++) {
+      rot += step; ctx.lineTo(Math.cos(rot) * inner, Math.sin(rot) * inner);
+      rot += step; ctx.lineTo(Math.cos(rot) * outer, Math.sin(rot) * outer);
+    }
+    ctx.closePath(); ctx.fill();
+  } else if (shape === 'blob') {
+    ctx.moveTo(0, -88);
+    ctx.bezierCurveTo(60, -88, 96, -40, 84, 12);
+    ctx.bezierCurveTo(74, 60, 34, 92, -14, 88);
+    ctx.bezierCurveTo(-70, 82, -96, 30, -84, -22);
+    ctx.bezierCurveTo(-74, -66, -44, -88, 0, -88);
+    ctx.fill();
+  }
+}
+
+/* base de dimensions d'une forme */
+function shapeBase(shape) {
+  if (shape === 'ring' || shape === 'circle') return { w: 200, h: 200 };
+  if (shape === 'heart') return { w: 200, h: 170 };
+  if (shape === 'triangle') return { w: 190, h: 180 };
+  if (shape === 'blob') return { w: 190, h: 185 };
+  return { w: 190, h: 190 };
+}
+
+/* peindre un mockup complet sur un contexte (sans UI) */
+function paintMockup(ctx, product, color, elements, scale) {
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, LW, LH);
+  const p = PRODUCTS[product];
+  const path = new Path2D(p.path);
+  drawGarment(ctx, p, path, color);
+  ctx.save(); ctx.clip(path);
+  elements.forEach(el => drawElement(ctx, el));
+  ctx.restore();
+}
+
+/* ============================================================
+   HERO + GALERIE (rendus statiques)
+   ============================================================ */
+function makeTextEl(o) {
+  const el = Object.assign({ type: 'text', text: 'TEXTE', fontIndex: 0, color: '#14171b', cx: 280, cy: 320, scale: 1, rotation: 0, isEmoji: false }, o);
+  measureText(el); return el;
+}
+function makeShapeEl(o) {
+  const b = shapeBase(o.shape);
+  return Object.assign({ type: 'shape', color: '#e5533a', cx: 280, cy: 320, scale: 1, rotation: 0, baseW: b.w, baseH: b.h }, o);
+}
+
+function renderStaticCanvas(canvas, product, color, elements) {
+  const scale = canvas.width / LW;
+  const ctx = canvas.getContext('2d');
+  paintMockup(ctx, product, color, elements, scale);
+}
+
+function drawHero() {
+  const c = document.getElementById('heroCanvas');
+  const els = [
+    makeShapeEl({ shape: 'star', color: '#e5533a', cx: 280, cy: 232, scale: 0.62, rotation: 0 }),
+    makeTextEl({ text: 'BONJOUR', fontIndex: 2, color: '#14171b', cx: 280, cy: 320, scale: 1.28 }),
+    makeTextEl({ text: 'le monde', fontIndex: 5, color: '#e5533a', cx: 280, cy: 384, scale: 0.74, rotation: -0.05 })
+  ];
+  renderStaticCanvas(c, 'tshirt', '#f4efe6', els);
+}
+
+const GALLERY = [
+  { product: 'tshirt', color: '#14171b', tag: 'T-shirt', els: () => [makeTextEl({ text: 'RÊVE', fontIndex: 2, color: '#e5533a', cx: 280, cy: 300, scale: 1.5 }), makeTextEl({ text: 'plus grand', fontIndex: 5, color: '#fff', cx: 280, cy: 372, scale: 0.7 })] },
+  { product: 'tote', color: '#d9c8a6', tag: 'Tote bag', els: () => [makeShapeEl({ shape: 'heart', color: '#b23b34', cx: 280, cy: 320, scale: 1.15 })] },
+  { product: 'hoodie', color: '#26374d', tag: 'Sweat', els: () => [makeTextEl({ text: 'NORTH', fontIndex: 3, color: '#d7a13a', cx: 280, cy: 330, scale: 1.7 }), makeShapeEl({ shape: 'triangle', color: '#d7a13a', cx: 280, cy: 372, scale: 0.34 })] },
+  { product: 'tshirt', color: '#2f5d47', tag: 'T-shirt', els: () => [makeTextEl({ text: 'wild', fontIndex: 5, color: '#fff', cx: 280, cy: 300, scale: 1.35, rotation: -0.06 }), makeTextEl({ text: '& free', fontIndex: 5, color: '#d7a13a', cx: 280, cy: 360, scale: 1.0 })] },
+  { product: 'tote', color: '#ffffff', tag: 'Tote bag', els: () => [makeShapeEl({ shape: 'star', color: '#e5533a', cx: 280, cy: 300, scale: 0.9 }), makeTextEl({ text: 'SHINE', fontIndex: 0, color: '#14171b', cx: 280, cy: 400, scale: 0.8 })] },
+  { product: 'hoodie', color: '#b23b34', tag: 'Sweat', els: () => [makeTextEl({ text: '2026', fontIndex: 2, color: '#fff', cx: 280, cy: 340, scale: 1.6 })] },
+  { product: 'tshirt', color: '#d99bb0', tag: 'T-shirt', els: () => [makeShapeEl({ shape: 'blob', color: '#fff', cx: 280, cy: 320, scale: 1.1 }), makeTextEl({ text: 'soft', fontIndex: 5, color: '#b23b34', cx: 280, cy: 320, scale: 0.9 })] },
+  { product: 'tote', color: '#2f5fd0', tag: 'Tote bag', els: () => [makeTextEl({ text: 'OCEAN', fontIndex: 3, color: '#fff', cx: 280, cy: 320, scale: 1.5 }), makeShapeEl({ shape: 'ring', color: '#d7a13a', cx: 280, cy: 320, scale: 1.4 })] }
+];
+
+function drawGallery() {
+  const grid = document.getElementById('galleryGrid');
+  GALLERY.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'tile reveal';
+    const cv = document.createElement('canvas');
+    cv.width = 336; cv.height = 420;
+    tile.appendChild(cv);
+    const tag = document.createElement('span'); tag.className = 'tile-tag'; tag.textContent = item.tag;
+    tile.appendChild(tag);
+    grid.appendChild(tile);
+    io.observe(tile);
+    renderStaticCanvas(cv, item.product, item.color, item.els());
+  });
+}
+
+/* attendre le chargement des polices avant de peindre les canvases texte */
+function preloadFonts() {
+  const jobs = [];
+  ['Inter', 'Poppins', "'Playfair Display'", 'Anton', "'Bebas Neue'", 'Pacifico'].forEach(f => {
+    if (document.fonts && document.fonts.load) jobs.push(document.fonts.load(`700 40px ${f}`).catch(() => { }));
+  });
+  return Promise.all(jobs);
+}
+
+/* ============================================================
+   ÉDITEUR
+   ============================================================ */
+const editor = {
+  product: 'tshirt', color: '#ffffff', side: 'front',
+  scenes: { front: [], back: [] },
+  selectedId: null, uid: 1,
+  history: [], hi: -1, imgCache: new Map(),
+  built: false
+};
+function scene() { return editor.scenes[editor.side]; }
+function selectedEl() { return scene().find(e => e.id === editor.selectedId) || null; }
+
+const stageCanvas = document.getElementById('stageCanvas');
+const sctx = stageCanvas.getContext('2d');
+stageCanvas.width = LW * DPR; stageCanvas.height = LH * DPR;
+stageCanvas.style.width = LW + 'px'; stageCanvas.style.height = LH + 'px';
+
+/* ---------- rendu de la scène éditeur ---------- */
+function renderStage() {
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  sctx.clearRect(0, 0, LW, LH);
+  const p = PRODUCTS[editor.product];
+  const path = new Path2D(p.path);
+  drawGarment(sctx, p, path, editor.color);
+  sctx.save(); sctx.clip(path);
+  scene().forEach(el => drawElement(sctx, el));
+  sctx.restore();
+  // guide zone d'impression
+  const pr = p.print;
+  sctx.save();
+  sctx.strokeStyle = 'rgba(120,120,130,.4)'; sctx.setLineDash([6, 6]); sctx.lineWidth = 1.5;
+  sctx.strokeRect(pr.x, pr.y, pr.w, pr.h);
+  sctx.restore();
+  // sélection
+  const sel = selectedEl();
+  if (sel) drawSelection(sel);
+  // empty state
+  document.getElementById('stageEmpty').style.display = scene().length ? 'none' : 'block';
+}
+
+function elCorners(el) {
+  const hw = el.baseW * el.scale / 2, hh = el.baseH * el.scale / 2;
+  const cos = Math.cos(el.rotation), sin = Math.sin(el.rotation);
+  const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+  return pts.map(([x, y]) => ({ x: el.cx + x * cos - y * sin, y: el.cy + x * sin + y * cos }));
+}
+function rotateHandlePos(el) {
+  const hh = el.baseH * el.scale / 2 + 30;
+  const cos = Math.cos(el.rotation), sin = Math.sin(el.rotation);
+  return { x: el.cx - (-hh) * sin, y: el.cy + (-hh) * cos };
+}
+function drawSelection(el) {
+  const c = elCorners(el);
+  const rh = rotateHandlePos(el);
+  sctx.save();
+  sctx.strokeStyle = '#e5533a'; sctx.lineWidth = 1.5; sctx.setLineDash([]);
+  sctx.beginPath(); sctx.moveTo(c[0].x, c[0].y);
+  for (let i = 1; i < 4; i++) sctx.lineTo(c[i].x, c[i].y);
+  sctx.closePath(); sctx.stroke();
+  // lien vers poignée rotation (depuis milieu haut)
+  const midTop = { x: (c[0].x + c[1].x) / 2, y: (c[0].y + c[1].y) / 2 };
+  sctx.beginPath(); sctx.moveTo(midTop.x, midTop.y); sctx.lineTo(rh.x, rh.y); sctx.stroke();
+  // poignée rotation
+  drawHandle(rh.x, rh.y, true);
+  // poignée redimension (coin bas-droit)
+  drawHandle(c[2].x, c[2].y, false);
+  sctx.restore();
+}
+function drawHandle(x, y, round) {
+  sctx.fillStyle = '#fff'; sctx.strokeStyle = '#e5533a'; sctx.lineWidth = 2;
+  sctx.beginPath();
+  if (round) sctx.arc(x, y, 8, 0, Math.PI * 2);
+  else { sctx.rect(x - 7, y - 7, 14, 14); }
+  sctx.fill(); sctx.stroke();
+}
+
+/* ---------- interactions pointeur ---------- */
+let drag = null;
+function toLogical(e) {
+  const r = stageCanvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (LW / r.width), y: (e.clientY - r.top) * (LH / r.height) };
+}
+function pointInEl(el, px, py) {
+  const dx = px - el.cx, dy = py - el.cy;
+  const cos = Math.cos(-el.rotation), sin = Math.sin(-el.rotation);
+  const lx = (dx * cos - dy * sin) / el.scale, ly = (dx * sin + dy * cos) / el.scale;
+  return Math.abs(lx) <= el.baseW / 2 + 6 && Math.abs(ly) <= el.baseH / 2 + 6;
+}
+function dist(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
+
+stageCanvas.addEventListener('pointerdown', (e) => {
+  stageCanvas.setPointerCapture(e.pointerId);
+  const p = toLogical(e);
+  const sel = selectedEl();
+  if (sel) {
+    const rh = rotateHandlePos(sel);
+    if (dist(p.x, p.y, rh.x, rh.y) <= 13) { drag = { mode: 'rotate' }; return; }
+    const c = elCorners(sel);
+    if (dist(p.x, p.y, c[2].x, c[2].y) <= 13) {
+      drag = { mode: 'scale', startDist: dist(p.x, p.y, sel.cx, sel.cy) || 1, startScale: sel.scale };
+      return;
+    }
+  }
+  // hit test top->bottom
+  const arr = scene();
+  let hit = null;
+  for (let i = arr.length - 1; i >= 0; i--) { if (pointInEl(arr[i], p.x, p.y)) { hit = arr[i]; break; } }
+  if (hit) {
+    editor.selectedId = hit.id;
+    drag = { mode: 'move', lastX: p.x, lastY: p.y };
+    syncSelection(); renderStage();
+  } else {
+    if (editor.selectedId !== null) { editor.selectedId = null; syncSelection(); renderStage(); }
+  }
+});
+stageCanvas.addEventListener('pointermove', (e) => {
+  if (!drag) { updateCursor(e); return; }
+  const p = toLogical(e); const sel = selectedEl(); if (!sel) return;
+  if (drag.mode === 'move') {
+    sel.cx += p.x - drag.lastX; sel.cy += p.y - drag.lastY;
+    drag.lastX = p.x; drag.lastY = p.y; drag.moved = true;
+  } else if (drag.mode === 'rotate') {
+    let a = Math.atan2(p.y - sel.cy, p.x - sel.cx) + Math.PI / 2;
+    if (e.shiftKey) a = Math.round(a / (Math.PI / 12)) * (Math.PI / 12);
+    sel.rotation = a; drag.moved = true;
+  } else if (drag.mode === 'scale') {
+    const d = dist(p.x, p.y, sel.cx, sel.cy);
+    sel.scale = Math.min(6, Math.max(0.15, drag.startScale * (d / drag.startDist)));
+    drag.moved = true; syncSelection();
+  }
+  renderStage();
+});
+function endDrag() {
+  if (drag && drag.moved) commit();
+  drag = null;
+}
+stageCanvas.addEventListener('pointerup', endDrag);
+stageCanvas.addEventListener('pointercancel', endDrag);
+function updateCursor(e) {
+  const p = toLogical(e); const sel = selectedEl();
+  let cur = 'default';
+  if (sel) {
+    const rh = rotateHandlePos(sel); const c = elCorners(sel);
+    if (dist(p.x, p.y, rh.x, rh.y) <= 13) cur = 'grab';
+    else if (dist(p.x, p.y, c[2].x, c[2].y) <= 13) cur = 'nwse-resize';
+    else if (pointInEl(sel, p.x, p.y)) cur = 'move';
+  }
+  if (cur === 'default') { for (const el of scene()) if (pointInEl(el, p.x, p.y)) { cur = 'move'; break; } }
+  stageCanvas.style.cursor = cur;
+}
+
+/* ---------- ajout d'éléments ---------- */
+function centerOfPrint() {
+  const pr = PRODUCTS[editor.product].print;
+  return { x: pr.x + pr.w / 2, y: pr.y + pr.h / 2 };
+}
+function addElement(el) {
+  el.id = editor.uid++;
+  scene().push(el);
+  editor.selectedId = el.id;
+  syncSelection(); syncLayers(); syncSummary(); renderStage(); commit();
+}
+function addText(text, fontIndex) {
+  const ctr = centerOfPrint();
+  const el = { type: 'text', text: text || 'VOTRE TEXTE', fontIndex: fontIndex || 0, color: '#14171b', isEmoji: false, cx: ctr.x, cy: ctr.y, scale: 1, rotation: 0 };
+  measureText(el);
+  // ajuster l'échelle pour rentrer dans la zone
+  const pr = PRODUCTS[editor.product].print;
+  el.scale = Math.min(1.4, (pr.w * 0.86) / el.baseW);
+  addElement(el);
+  showToast('Texte ajouté');
+}
+function addSticker(emoji) {
+  const ctr = centerOfPrint();
+  const el = { type: 'text', text: emoji, fontIndex: 0, color: '#000', isEmoji: true, cx: ctr.x, cy: ctr.y, scale: 1.4, rotation: 0 };
+  measureText(el);
+  addElement(el);
+  showToast('Sticker ajouté');
+}
+function addShape(shape) {
+  const ctr = centerOfPrint(); const b = shapeBase(shape);
+  addElement({ type: 'shape', shape, color: '#e5533a', cx: ctr.x, cy: ctr.y, scale: 1, rotation: 0, baseW: b.w, baseH: b.h });
+  showToast('Forme ajoutée');
+}
+function addImage(src) {
+  const img = getImg(src);
+  const place = () => {
+    const ctr = centerOfPrint(); const pr = PRODUCTS[editor.product].print;
+    const nat = Math.max(img.naturalWidth, 1), nath = Math.max(img.naturalHeight, 1);
+    const fit = Math.min(pr.w * 0.9 / nat, pr.h * 0.9 / nath);
+    const el = { type: 'image', src, img, cx: ctr.x, cy: ctr.y, scale: 1, rotation: 0, baseW: nat * fit, baseH: nath * fit };
+    addElement(el);
+    showToast('Image ajoutée');
+  };
+  if (img.complete && img.naturalWidth) place();
+  else img.onload = place;
+}
+function getImg(src) {
+  if (editor.imgCache.has(src)) return editor.imgCache.get(src);
+  const img = new Image(); img.src = src; editor.imgCache.set(src, img);
+  img.onload = () => renderStage();
+  return img;
+}
+
+/* ---------- actions sur l'élément ---------- */
+function deleteSelected() {
+  const arr = scene(); const i = arr.findIndex(e => e.id === editor.selectedId);
+  if (i < 0) return;
+  arr.splice(i, 1); editor.selectedId = null;
+  syncSelection(); syncLayers(); syncSummary(); renderStage(); commit();
+}
+function duplicateSelected() {
+  const sel = selectedEl(); if (!sel) return;
+  const copy = Object.assign({}, sel); copy.id = editor.uid++;
+  copy.cx += 24; copy.cy += 24;
+  if (sel.type === 'image') copy.img = getImg(sel.src);
+  scene().push(copy); editor.selectedId = copy.id;
+  syncSelection(); syncLayers(); renderStage(); commit();
+}
+function moveLayer(dir) {
+  const arr = scene(); const i = arr.findIndex(e => e.id === editor.selectedId);
+  if (i < 0) return;
+  const j = i + dir; if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  syncLayers(); renderStage(); commit();
+}
+function resetRotation() { const s = selectedEl(); if (s) { s.rotation = 0; syncSelection(); renderStage(); commit(); } }
+
+/* ---------- historique (undo/redo) ---------- */
+function serialize() {
+  return JSON.stringify({
+    product: editor.product, color: editor.color, side: editor.side,
+    scenes: {
+      front: editor.scenes.front.map(cleanEl),
+      back: editor.scenes.back.map(cleanEl)
+    }
+  });
+}
+function cleanEl(e) { const o = Object.assign({}, e); delete o.img; return o; }
+function commit() {
+  editor.history = editor.history.slice(0, editor.hi + 1);
+  editor.history.push(serialize());
+  if (editor.history.length > 60) editor.history.shift();
+  editor.hi = editor.history.length - 1;
+  updateHistoryButtons();
+}
+function restore(json) {
+  const s = JSON.parse(json);
+  editor.product = s.product; editor.color = s.color; editor.side = s.side;
+  ['front', 'back'].forEach(side => {
+    editor.scenes[side] = s.scenes[side].map(el => {
+      const n = Object.assign({}, el);
+      if (n.type === 'image') n.img = getImg(n.src);
+      return n;
+    });
+  });
+  editor.selectedId = null;
+  syncAll();
+}
+function undo() { if (editor.hi > 0) { editor.hi--; restore(editor.history[editor.hi]); updateHistoryButtons(); } }
+function redo() { if (editor.hi < editor.history.length - 1) { editor.hi++; restore(editor.history[editor.hi]); updateHistoryButtons(); } }
+function updateHistoryButtons() {
+  document.getElementById('undoBtn').disabled = editor.hi <= 0;
+  document.getElementById('redoBtn').disabled = editor.hi >= editor.history.length - 1;
+}
+
+/* ---------- synchronisation UI ---------- */
+function syncAll() {
+  buildSwatches(); buildProducts();
+  document.querySelectorAll('#sideToggle button').forEach(b => b.classList.toggle('active', b.dataset.side === editor.side));
+  syncSelection(); syncLayers(); syncSummary(); renderStage();
+}
+function syncSummary() {
+  const p = PRODUCTS[editor.product];
+  const sw = SWATCHES.find(s => s.hex === editor.color);
+  document.getElementById('sumProduct').textContent = p.name;
+  document.getElementById('sumColor').textContent = sw ? sw.name : 'Personnalisé';
+  const both = editor.scenes.front.length > 0 && editor.scenes.back.length > 0;
+  document.getElementById('sumSides').textContent = both ? 'Recto-verso' : 'Recto';
+  const price = p.price + (both ? 5 : 0);
+  document.getElementById('sumPrice').textContent = price.toFixed(2).replace('.', ',') + ' €';
+  document.getElementById('colorName').textContent = sw ? sw.name : 'Personnalisé';
+}
+function syncLayers() {
+  const list = document.getElementById('layersList');
+  const arr = scene();
+  document.getElementById('layerCount').textContent = arr.length ? `(${arr.length})` : '';
+  list.innerHTML = '';
+  if (!arr.length) { list.innerHTML = '<div class="layers-empty">Aucun calque pour l\'instant.</div>'; return; }
+  // afficher du haut (dernier) vers le bas
+  [...arr].reverse().forEach(el => {
+    const row = document.createElement('div');
+    row.className = 'layer' + (el.id === editor.selectedId ? ' active' : '');
+    let ic = 'T', name = el.text;
+    if (el.type === 'image') { ic = '🖼'; name = 'Image'; }
+    else if (el.type === 'shape') { ic = '◆'; name = 'Forme · ' + el.shape; }
+    else if (el.isEmoji) { ic = el.text; name = 'Sticker'; }
+    else { name = el.text; }
+    row.innerHTML = `<span class="layer-ic">${ic}</span><span class="layer-name">${escapeHtml(name)}</span>
+      <button class="layer-del" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>`;
+    row.addEventListener('click', (ev) => {
+      if (ev.target.closest('.layer-del')) { editor.selectedId = el.id; deleteSelected(); return; }
+      editor.selectedId = el.id; syncSelection(); syncLayers(); renderStage();
+    });
+    list.appendChild(row);
+  });
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function syncSelection() {
+  const panel = document.getElementById('selPanel');
+  const el = selectedEl();
+  if (!el) { panel.innerHTML = '<div class="sel-empty">Aucun élément sélectionné.<br>Cliquez sur un élément de la toile.</div>'; return; }
+  let html = '';
+  // couleur (texte non-emoji + forme)
+  if ((el.type === 'text' && !el.isEmoji) || el.type === 'shape') {
+    html += '<div class="mini-swatches">' + TEXT_COLORS.map(c =>
+      `<span class="mini-sw${c === el.color ? ' active' : ''}" data-color="${c}" style="background:${c}"></span>`).join('') + '</div>';
+  }
+  // taille
+  html += `<div class="prop-row"><label>Taille</label><input type="range" id="pScale" min="0.15" max="6" step="0.01" value="${el.scale}"></div>`;
+  html += `<div class="prop-row"><label>Rotation</label><input type="range" id="pRot" min="-3.14159" max="3.14159" step="0.01" value="${el.rotation}"></div>`;
+  html += `<div class="action-grid">
+      <button class="act-btn" data-act="dup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Dupliquer</button>
+      <button class="act-btn danger" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>Supprimer</button>
+      <button class="act-btn" data-act="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Avancer</button>
+      <button class="act-btn" data-act="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>Reculer</button>
+    </div>`;
+  panel.innerHTML = html;
+  panel.querySelectorAll('.mini-sw').forEach(s => s.addEventListener('click', () => {
+    el.color = s.dataset.color; syncSelection(); renderStage(); commit();
+  }));
+  const ps = document.getElementById('pScale');
+  if (ps) ps.addEventListener('input', () => { el.scale = parseFloat(ps.value); renderStage(); });
+  if (ps) ps.addEventListener('change', commit);
+  const prr = document.getElementById('pRot');
+  if (prr) prr.addEventListener('input', () => { el.rotation = parseFloat(prr.value); renderStage(); });
+  if (prr) prr.addEventListener('change', commit);
+  panel.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'dup') duplicateSelected();
+    else if (a === 'del') deleteSelected();
+    else if (a === 'up') moveLayer(1);
+    else if (a === 'down') moveLayer(-1);
+  }));
+}
+
+/* ---------- construction des panneaux ---------- */
+function buildSwatches() {
+  const g = document.getElementById('swatchGrid'); g.innerHTML = '';
+  SWATCHES.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'swatch' + (s.hex === editor.color ? ' active' : '');
+    b.style.background = s.hex;
+    b.style.setProperty('--check', isDark(s.hex) ? '#fff' : '#14171b');
+    if (s.hex === '#ffffff') b.style.borderColor = 'var(--border)';
+    b.title = s.name;
+    b.addEventListener('click', () => { editor.color = s.hex; buildSwatches(); syncSummary(); renderStage(); commit(); });
+    g.appendChild(b);
+  });
+}
+function buildProducts() {
+  const g = document.getElementById('prodGrid'); g.innerHTML = '';
+  const icons = {
+    tshirt: '<path d="M20.4 14.5 16 10 4 20"/><path d="M8.5 8.5 4 4l4 0 2 3h4l2-3 4 0-4.5 4.5"/>',
+    hoodie: '<path d="M8 8 5 4h14l-3 4"/><path d="M6 20V9l-3 2 3-6"/><path d="M18 20V9l3 2-3-6"/><path d="M6 20h12"/><path d="M12 4v6"/>',
+    tote: '<path d="M6 8h12l-1 12H7Z"/><path d="M9 8a3 3 0 0 1 6 0"/>'
+  };
+  Object.entries(PRODUCTS).forEach(([key, p]) => {
+    const b = document.createElement('button');
+    b.className = 'prod-card' + (key === editor.product ? ' active' : '');
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>${p.name}`;
+    b.addEventListener('click', () => { editor.product = key; buildProducts(); syncSummary(); renderStage(); commit(); });
+    g.appendChild(b);
+  });
+}
+function buildFonts() {
+  const g = document.getElementById('fontList'); g.innerHTML = '';
+  FONTS.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.className = 'font-opt';
+    b.style.fontFamily = f.css; b.style.fontWeight = f.weight;
+    b.innerHTML = `Votre texte<small>${f.label}</small>`;
+    b.addEventListener('click', () => addText(document.getElementById('textInput').value.trim() || 'VOTRE TEXTE', i));
+    g.appendChild(b);
+  });
+}
+function buildShapes() {
+  const g = document.getElementById('shapeGrid'); g.innerHTML = '';
+  const svgs = {
+    circle: '<circle cx="12" cy="12" r="9"/>',
+    ring: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+    heart: '<path d="M12 21s-7-4.5-9.5-8.5C1 9 3 5.5 6.5 5.5c2 0 3.5 1.5 5.5 3.5 2-2 3.5-3.5 5.5-3.5C21 5.5 23 9 21.5 12.5 19 16.5 12 21 12 21Z"/>',
+    star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+    triangle: '<path d="M12 3l9 17H3Z"/>',
+    blob: '<path d="M12 3c5 0 8 3 7 8s-3 9-8 9-8-4-8-9 4-8 9-8Z"/>'
+  };
+  SHAPES.forEach(s => {
+    const b = document.createElement('button'); b.className = 'shape-btn'; b.title = s;
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">${svgs[s]}</svg>`;
+    if (s === 'ring') b.querySelector('svg').setAttribute('fill', 'none');
+    b.addEventListener('click', () => addShape(s));
+    g.appendChild(b);
+  });
+}
+function buildStickers() {
+  const g = document.getElementById('stickerGrid'); g.innerHTML = '';
+  STICKERS.forEach(em => {
+    const b = document.createElement('button'); b.className = 'sticker-btn'; b.textContent = em;
+    b.addEventListener('click', () => addSticker(em));
+    g.appendChild(b);
+  });
+}
+
+/* ---------- export ---------- */
+function exportPNG(mode) { // 'mockup' | 'art'
+  const scale = 3;
+  const c = document.createElement('canvas');
+  c.width = LW * scale; c.height = LH * scale;
+  const x = c.getContext('2d');
+  const p = PRODUCTS[editor.product];
+  const path = new Path2D(p.path);
+  x.setTransform(scale, 0, 0, scale, 0, 0);
+  if (mode === 'mockup') {
+    drawGarment(x, p, path, editor.color);
+    x.save(); x.clip(path);
+    scene().forEach(el => drawElement(x, el)); x.restore();
+  } else {
+    // visuel seul : clip à la zone d'impression, fond transparent
+    const pr = p.print;
+    x.save(); x.beginPath(); x.rect(pr.x, pr.y, pr.w, pr.h); x.clip();
+    scene().forEach(el => drawElement(x, el)); x.restore();
+  }
+  const a = document.createElement('a');
+  a.download = `empreinte-${editor.product}-${mode}.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+  showToast(mode === 'mockup' ? 'Mockup téléchargé' : 'Visuel téléchargé');
+}
+
+/* ---------- toast & modal ---------- */
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000);
+}
+const modal = document.getElementById('modal');
+function openOrder() {
+  const p = PRODUCTS[editor.product];
+  const price = document.getElementById('sumPrice').textContent;
+  document.getElementById('modalTitle').textContent = 'Votre pièce est prête !';
+  document.getElementById('modalText').innerHTML =
+    `Récapitulatif : <b>${p.name}</b> · ${document.getElementById('sumColor').textContent} · ${price}.<br><br>` +
+    `Ceci est une démonstration — aucune commande réelle n'est passée. Téléchargez votre mockup pour l'utiliser dès maintenant.`;
+  modal.classList.add('show');
+}
+document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('show'));
+document.getElementById('modalMockup').addEventListener('click', () => { exportPNG('mockup'); modal.classList.remove('show'); });
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+/* ---------- câblage éditeur ---------- */
+function buildEditorOnce() {
+  if (editor.built) return; editor.built = true;
+  buildSwatches(); buildProducts(); buildFonts(); buildShapes(); buildStickers();
+  // rail tabs
+  document.querySelectorAll('.rail-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.rail-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.panel-page').forEach(p => p.classList.toggle('active', p.dataset.page === b.dataset.tab));
+  }));
+  // side toggle
+  document.querySelectorAll('#sideToggle button').forEach(b => b.addEventListener('click', () => {
+    editor.side = b.dataset.side; editor.selectedId = null;
+    document.querySelectorAll('#sideToggle button').forEach(x => x.classList.toggle('active', x === b));
+    syncSelection(); syncLayers(); syncSummary(); renderStage(); commit();
+  }));
+  document.getElementById('addTextBtn').addEventListener('click', () =>
+    addText(document.getElementById('textInput').value.trim() || 'VOTRE TEXTE', 0));
+  document.getElementById('imgInput').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { showToast('Image trop lourde (max 10 Mo)'); return; }
+    const reader = new FileReader();
+    reader.onload = () => addImage(reader.result);
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+  document.getElementById('undoBtn').addEventListener('click', undo);
+  document.getElementById('redoBtn').addEventListener('click', redo);
+  document.getElementById('downloadMockup').addEventListener('click', () => exportPNG('mockup'));
+  document.getElementById('topDownload').addEventListener('click', () => exportPNG('mockup'));
+  document.getElementById('downloadArt').addEventListener('click', () => {
+    if (!scene().length) { showToast('Ajoutez d\'abord un élément'); return; }
+    exportPNG('art');
+  });
+  document.getElementById('orderBtn').addEventListener('click', openOrder);
+  commit(); // état initial
+}
+
+/* raccourcis clavier */
+addEventListener('keydown', (e) => {
+  if (!document.getElementById('editor').classList.contains('active')) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && editor.selectedId !== null) { e.preventDefault(); deleteSelected(); }
+  else if (e.key === 'Escape') { editor.selectedId = null; syncSelection(); renderStage(); }
+});
+
+/* ---------- navigation site <-> éditeur ---------- */
+function openEditor() {
+  buildEditorOnce();
+  document.getElementById('site').style.display = 'none';
+  document.getElementById('editor').classList.add('active');
+  history.replaceState(null, '', '#editor');
+  syncAll();
+}
+function closeEditor() {
+  document.getElementById('editor').classList.remove('active');
+  document.getElementById('site').style.display = '';
+  history.replaceState(null, '', location.pathname);
+}
+document.querySelectorAll('[data-open-editor]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openEditor(); }));
+document.querySelectorAll('[data-close-editor]').forEach(b => b.addEventListener('click', closeEditor));
+document.querySelectorAll('[data-order]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openEditor(); }));
+
+/* ---------- init ---------- */
+preloadFonts().then(() => {
+  drawHero();
+  drawGallery();
+  if (location.hash === '#editor') openEditor();
+});
+// fallback si les polices tardent
+setTimeout(() => { drawHero(); }, 900);
+</script>
+</body>
+</html>
